@@ -1,0 +1,15 @@
+{
+  "reservas": [
+    {
+      "id": "3de1",
+      "nome": "Guilherme",
+      "email": "gsilvadossantos921@gmail.com",
+      "dataEntrada": "2025-08-03",
+      "dataSaida": "2025-08-05",
+      "adultos": 2,
+      "criancas": 2,
+      "observacoes": "Reserva Teste! 🔍",
+      "dataReserva": "09/11/2025, 16:51:50"
+    }
+  ]
+}

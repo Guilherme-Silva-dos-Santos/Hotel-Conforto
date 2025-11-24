@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservas - Hotel Conforto</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    
+    <style>
+        /* ==========================================
+           ESTILOS PERSONALIZADOS
+        ========================================== */
+        
+        :root {
+            --primary-color: #2c5f7d;
+            --secondary-color: #e8b67a;
+            --text-dark: #333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            color: var(--text-dark);
+        }
+
+        /* Header */
+        .header {
+            background-color: white;
+            padding: 20px 0;
+            border-bottom: 3px solid var(--primary-color);
+            margin-bottom: 40px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo-text {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--primary-color);
+            letter-spacing: 2px;
+        }
+
+        /* Container principal */
+        .main-container {
+            padding: 40px 0;
+        }
+
+        .page-title {
+            font-size: 32px;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .page-subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+
+        /* Card da tabela */
+        .table-card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        /* Tabela */
+        .table {
+            margin-bottom: 0;
+        }
+
+        .table thead {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .table thead th {
+            border: none;
+            padding: 15px;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        .table tbody tr {
+            transition: all 0.3s;
+        }
+
+        .table tbody tr:hover {
+            background-color: #f0f8ff;
+            transform: scale(1.01);
+        }
+
+        .table tbody td {
+            padding: 15px;
+            vertical-align: middle;
+        }
+
+        /* Badge para número de hóspedes */
+        .badge-guests {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* Loading e mensagens */
+        .loading {
+            text-align: center;
+            padding: 40px;
+            font-size: 18px;
+            color: #666;
+        }
+
+        .loading i {
+            font-size: 48px;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .no-data {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+
+        .no-data i {
+            font-size: 64px;
+            margin-bottom: 20px;
+            color: #ddd;
+        }
+
+        .no-data h3 {
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        /* Botões */
+        .btn-back {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-back:hover {
+            background-color: var(--secondary-color);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-refresh {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin-left: 10px;
+        }
+
+        .btn-refresh:hover {
+            background-color: #218838;
+            transform: translateY(-2px);
+        }
+
+        /* Informações de estatísticas */
+        .stats {
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #4a8fb5 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .stat-number {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            opacity: 0.9;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .table-card {
+                padding: 15px;
+                overflow-x: auto;
+            }
+
+            .page-title {
+                font-size: 24px;
+            }
+
+            .table {
+                font-size: 14px;
+            }
+
+            .table thead th,
+            .table tbody td {
+                padding: 10px 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==========================================
+         HEADER
+    ========================================== -->
+    <header class="header">
+        <div class="container">
+            <div class="logo-text">
+                <i class="bi bi-building"></i> HOTEL CONFORTO
+            </div>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         CONTEÚDO PRINCIPAL
+    ========================================== -->
+    <div class="container main-container">
+        
+        <!-- Título da página -->
+        <div class="text-center mb-4">
+            <h1 class="page-title">
+                <i class="bi bi-calendar-check"></i> Reservas Registradas
+            </h1>
+            <p class="page-subtitle">Visualize todas as solicitações de reserva realizadas no site</p>
+        </div>
+
+        <!-- Estatísticas -->
+        <div class="row stats">
+            <div class="col-md-4 mb-3">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalReservas">0</div>
+                    <div class="stat-label">Total de Reservas</div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalHospedes">0</div>
+                    <div class="stat-label">Total de Hóspedes</div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="stat-card">
+                    <div class="stat-number" id="ultimaReserva">-</div>
+                    <div class="stat-label">Última Reserva</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Botões de ação -->
+        <div class="mb-3 text-center">
+            <a href="index.html" class="btn-back">
+                <i class="bi bi-arrow-left"></i> Voltar ao Site
+            </a>
+            <button onclick="carregarReservas()" class="btn-refresh">
+                <i class="bi bi-arrow-clockwise"></i> Atualizar
+            </button>
+        </div>
+
+        <!-- Card com a tabela -->
+        <div class="table-card">
+            <!-- Loading -->
+            <div id="loading" class="loading">
+                <div>
+                    <i class="bi bi-hourglass-split"></i>
+                </div>
+                <p>Carregando reservas...</p>
+            </div>
+
+            <!-- Mensagem de sem dados -->
+            <div id="noData" class="no-data" style="display: none;">
+                <div>
+                    <i class="bi bi-inbox"></i>
+                </div>
+                <h3>Nenhuma reserva encontrada</h3>
+                <p>Ainda não há reservas registradas no sistema.</p>
+            </div>
+
+            <!-- Tabela de reservas -->
+            <div id="tableContainer" style="display: none;">
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Nome</th>
+                                <th>E-mail</th>
+                                <th>Check-in</th>
+                                <th>Check-out</th>
+                                <th>Hóspedes</th>
+                                <th>Observações</th>
+                                <th>Data da Reserva</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reservasTableBody">
+                            <!-- Dados serão inseridos aqui via JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // ==========================================
+        // CARREGAR E EXIBIR RESERVAS
+        // ==========================================
+        
+        /**
+         * Função principal para carregar as reservas do JSON Server
+         */
+        function carregarReservas() {
+            // Mostrar loading
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('noData').style.display = 'none';
+            document.getElementById('tableContainer').style.display = 'none';
+            
+            // Fazer requisição ao JSON Server
+            fetch('http://localhost:3000/reservas')
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Erro ao carregar reservas');
+                    }
+                    return response.json();
+                })
+                .then(reservas => {
+                    console.log('Reservas carregadas:', reservas);
+                    
+                    // Esconder loading
+                    document.getElementById('loading').style.display = 'none';
+                    
+                    // Verificar se há reservas
+                    if (reservas.length === 0) {
+                        document.getElementById('noData').style.display = 'block';
+                        atualizarEstatisticas(0, 0, '-');
+                        return;
+                    }
+                    
+                    // Mostrar tabela e preencher dados
+                    document.getElementById('tableContainer').style.display = 'block';
+                    preencherTabela(reservas);
+                    calcularEstatisticas(reservas);
+                })
+                .catch(error => {
+                    console.error('Erro:', error);
+                    document.getElementById('loading').style.display = 'none';
+                    document.getElementById('noData').style.display = 'block';
+                    document.getElementById('noData').innerHTML = `
+                        <div>
+                            <i class="bi bi-exclamation-triangle"></i>
+                        </div>
+                        <h3>Erro ao carregar reservas</h3>
+                        <p>Verifique se o JSON Server está rodando em http://localhost:3000</p>
+                        <small style="color: #999;">Erro: ${error.message}</small>
+                    `;
+                });
+        }
+        
+        /**
+         * Preenche a tabela com os dados das reservas
+         * @param {Array} reservas - Array com todas as reservas
+         */
+        function preencherTabela(reservas) {
+            const tbody = document.getElementById('reservasTableBody');
+            tbody.innerHTML = ''; // Limpar tabela
+            
+            // Ordenar reservas por ID (mais recentes primeiro)
+            reservas.sort((a, b) => b.id - a.id);
+            
+            // Percorrer cada reserva e criar uma linha na tabela
+            reservas.forEach(reserva => {
+                const tr = document.createElement('tr');
+                
+                // Formatar datas
+                const dataEntrada = formatarData(reserva.dataEntrada);
+                const dataSaida = formatarData(reserva.dataSaida);
+                
+                // Calcular total de hóspedes
+                const totalHospedes = reserva.adultos + reserva.criancas;
+                const hospedesTexto = `${reserva.adultos}A + ${reserva.criancas}C`;
+                
+                // Observações (limitar tamanho)
+                const observacoes = reserva.observacoes 
+                    ? (reserva.observacoes.length > 30 
+                        ? reserva.observacoes.substring(0, 30) + '...' 
+                        : reserva.observacoes)
+                    : '-';
+                
+                tr.innerHTML = `
+                    <td><strong>#${reserva.id}</strong></td>
+                    <td>${reserva.nome}</td>
+                    <td>${reserva.email}</td>
+                    <td>${dataEntrada}</td>
+                    <td>${dataSaida}</td>
+                    <td><span class="badge-guests">${hospedesTexto}</span></td>
+                    <td>${observacoes}</td>
+                    <td>${reserva.dataReserva || '-'}</td>
+                `;
+                
+                tbody.appendChild(tr);
+            });
+        }
+        
+        /**
+         * Calcula e atualiza as estatísticas
+         * @param {Array} reservas - Array com todas as reservas
+         */
+        function calcularEstatisticas(reservas) {
+            // Total de reservas
+            const totalReservas = reservas.length;
+            
+            // Total de hóspedes (soma de adultos + crianças)
+            const totalHospedes = reservas.reduce((total, reserva) => {
+                return total + reserva.adultos + reserva.criancas;
+            }, 0);
+            
+            // Última reserva (mais recente)
+            const ultimaReserva = reservas.length > 0 
+                ? formatarDataHora(reservas[0].dataReserva)
+                : '-';
+            
+            atualizarEstatisticas(totalReservas, totalHospedes, ultimaReserva);
+        }
+        
+        /**
+         * Atualiza os cards de estatísticas
+         */
+        function atualizarEstatisticas(total, hospedes, ultima) {
+            document.getElementById('totalReservas').textContent = total;
+            document.getElementById('totalHospedes').textContent = hospedes;
+            document.getElementById('ultimaReserva').textContent = ultima;
+        }
+        
+        /**
+         * Formata data do formato YYYY-MM-DD para DD/MM/YYYY
+         * @param {string} data - Data no formato YYYY-MM-DD
+         * @returns {string} Data formatada DD/MM/YYYY
+         */
+        function formatarData(data) {
+            if (!data) return '-';
+            const partes = data.split('-');
+            return `${partes[2]}/${partes[1]}/${partes[0]}`;
+        }
+        
+        /**
+         * Formata data e hora para exibição reduzida
+         * @param {string} dataHora - Data e hora completa
+         * @returns {string} Data formatada
+         */
+        function formatarDataHora(dataHora) {
+            if (!dataHora) return '-';
+            // Pegar apenas a data (sem hora)
+            const data = dataHora.split(' ')[0];
+            return data;
+        }
+        
+        // ==========================================
+        // CARREGAR RESERVAS AO ABRIR A PÁGINA
+        // ==========================================
+        
+        // Executar automaticamente quando a página carregar
+        window.addEventListener('DOMContentLoaded', function() {
+            console.log('Página carregada. Buscando reservas...');
+            carregarReservas();
+        });
+    </script>
+</body>
+</html>

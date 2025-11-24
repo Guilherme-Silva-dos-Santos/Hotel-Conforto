@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Conforto - Hospedagens de Qualidade</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    
+    <style>
+        /* ==========================================
+           ESTILOS PERSONALIZADOS
+        ========================================== */
+        
+        :root {
+            --primary-color: #2c5f7d;
+            --secondary-color: #e8b67a;
+            --text-dark: #333;
+            --text-light: #666;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-dark);
+        }
+
+        /* Header com Logo */
+        .header-logo {
+            background-color: #f8f9fa;
+            padding: 20px 0;
+            border-bottom: 3px solid var(--primary-color);
+        }
+
+        .logo-text {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--primary-color);
+            letter-spacing: 2px;
+        }
+
+        /* Seção Hero (Banner Principal) */
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #4a8fb5 100%);
+            padding: 80px 0;
+            color: white;
+        }
+
+        .hero-image {
+            min-height: 400px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .btn-custom {
+            background-color: white;
+            color: var(--primary-color);
+            border: 2px solid white;
+            padding: 12px 40px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-custom:hover {
+            background-color: var(--secondary-color);
+            color: white;
+            border-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        /* Seção de Vantagens */
+        .features-section {
+            padding: 60px 0;
+            background-color: #f8f9fa;
+        }
+
+        .feature-icon {
+            font-size: 48px;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .feature-icon img {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+        }
+
+        .feature-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+        }
+
+        .feature-text {
+            color: var(--text-light);
+            font-size: 15px;
+        }
+
+        /* Seção de Quartos */
+        .rooms-section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--text-dark);
+            margin-bottom: 40px;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .room-card {
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            transition: all 0.3s;
+            height: 100%;
+        }
+
+        .room-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            border-color: var(--primary-color);
+        }
+
+        .room-image {
+            height: 200px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+
+        .room-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .room-image.placeholder {
+            background: linear-gradient(45deg, #e0e0e0 25%, transparent 25%),
+                        linear-gradient(-45deg, #e0e0e0 25%, transparent 25%),
+                        linear-gradient(45deg, transparent 75%, #e0e0e0 75%),
+                        linear-gradient(-45deg, transparent 75%, #e0e0e0 75%);
+            background-size: 20px 20px;
+            background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+            background-color: #f5f5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+        }
+
+        .room-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-dark);
+            text-align: center;
+        }
+
+        /* Seção de Reserva */
+        .reservation-section {
+            padding: 60px 0;
+            background-color: #f8f9fa;
+        }
+
+        .reservation-title {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .reservation-text {
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .form-control, .form-select {
+            border: 2px solid #ddd;
+            padding: 10px 15px;
+            border-radius: 4px;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(44, 95, 125, 0.15);
+        }
+
+        .btn-submit {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 50px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+            width: 100%;
+            max-width: 250px;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Responsividade customizada */
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 40px 0;
+            }
+
+            .hero-image {
+                min-height: 250px;
+                margin-top: 30px;
+            }
+
+            .section-title, .reservation-title {
+                font-size: 22px;
+            }
+
+            .feature-icon {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==========================================
+         HEADER COM LOGO
+    ========================================== -->
+    <header class="header-logo">
+        <div class="container">
+            <div class="logo-text">
+                <i class="bi bi-building"></i> HOTEL CONFORTO
+            </div>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         SEÇÃO HERO (BANNER PRINCIPAL)
+    ========================================== -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <!-- Texto do Hero -->
+                <div class="col-lg-5 col-md-12">
+                    <h1 class="display-5 fw-bold mb-4">
+                        Sinta o conforto acolhedor de nossas hospedagens
+                    </h1>
+                    <p class="lead mb-4">
+                        Hospede-se nos nossos hotéis com quartos a partir de R$ 100,00.
+                    </p>
+                    <button class="btn btn-custom btn-lg">
+                        SAIBA MAIS
+                    </button>
+                </div>
+                
+                <!-- Imagem do Hero -->
+                <div class="col-lg-7 col-md-12">
+                    <div class="hero-image">
+                        <img src="hero.jpg" alt="Quarto de Hotel Confortável">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         SEÇÃO POR QUE SE HOSPEDAR
+    ========================================== -->
+    <section class="features-section">
+        <div class="container">
+            <h2 class="section-title mb-5">POR QUE SE HOSPEDAR EM NOSSOS HOTÉIS?</h2>
+            
+            <div class="row text-center g-4">
+                <!-- Feature 1: Café da Manhã -->
+                <div class="col-lg-6 col-md-6">
+                    <div class="feature-icon">
+                        <img src="cafe.png" alt="Café da Manhã">
+                    </div>
+                    <h3 class="feature-title">Delicioso café da manhã</h3>
+                    <p class="feature-text">Incluso em todas as diárias</p>
+                </div>
+
+                <!-- Feature 2: Localização -->
+                <div class="col-lg-6 col-md-6">
+                    <div class="feature-icon">
+                        <img src="localizacao.png" alt="Localização">
+                    </div>
+                    <h3 class="feature-title">Fácil acesso</h3>
+                    <p class="feature-text">Perto dos principais pontos turísticos</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         SEÇÃO NOSSOS QUARTOS
+    ========================================== -->
+    <section class="rooms-section">
+        <div class="container">
+            <h2 class="section-title">NOSSOS QUARTOS</h2>
+            
+            <div class="row g-4">
+                <!-- Quarto 1: Suíte Solteiro -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="room-card">
+                        <div class="room-image">
+                            <img src="suite-solteiro.jpg" alt="Suíte Solteiro">
+                        </div>
+                        <h3 class="room-name">Suíte Solteiro</h3>
+                    </div>
+                </div>
+
+                <!-- Quarto 2: Suíte Casal -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="room-card">
+                        <div class="room-image placeholder">
+                            <img src="suite-casal.jpg" alt="Suíte Casal">
+                        </div>
+                        <h3 class="room-name">Suíte Casal</h3>
+                    </div>
+                </div>
+
+                <!-- Quarto 3: Suíte Master -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="room-card">
+                        <div class="room-image placeholder">
+                            <img src="suite-master.jpg" alt="Suíte Master">
+                        </div>
+                        <h3 class="room-name">Suíte Master</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         SEÇÃO FAÇA SUA RESERVA
+    ========================================== -->
+    <section class="reservation-section">
+        <div class="container">
+            <div class="row">
+                <!-- Coluna de Texto -->
+                <div class="col-lg-4 col-md-12 mb-4">
+                    <h2 class="reservation-title">FAÇA SUA RESERVA</h2>
+                    <p class="reservation-text">
+                        Entre em contato conosco informando as datas desejadas. 
+                        Lhe retornaremos informando a disponibilidade e repassando 
+                        detalhes da reserva.
+                    </p>
+                </div>
+
+                <!-- Coluna do Formulário -->
+                <div class="col-lg-8 col-md-12">
+                    <form id="reservationForm">
+                        <div class="row g-3">
+                            <!-- Nome -->
+                            <div class="col-md-6">
+                                <label for="nome" class="form-label">Nome</label>
+                                <input type="text" class="form-control" id="nome" required>
+                            </div>
+
+                            <!-- E-mail -->
+                            <div class="col-md-6">
+                                <label for="email" class="form-label">E-mail</label>
+                                <input type="email" class="form-control" id="email" required>
+                            </div>
+
+                            <!-- Data de Entrada -->
+                            <div class="col-md-6">
+                                <label for="dataEntrada" class="form-label">Data de entrada</label>
+                                <input type="date" class="form-control" id="dataEntrada" required>
+                            </div>
+
+                            <!-- Data de Saída -->
+                            <div class="col-md-6">
+                                <label for="dataSaida" class="form-label">Data de Saída</label>
+                                <input type="date" class="form-control" id="dataSaida" required>
+                            </div>
+
+                            <!-- Adultos e Crianças -->
+                            <div class="col-md-6">
+                                <div class="row g-2">
+                                    <div class="col-6">
+                                        <label for="adultos" class="form-label">Adultos</label>
+                                        <input type="number" class="form-control" id="adultos" min="1" value="1" required>
+                                    </div>
+                                    <div class="col-6">
+                                        <label for="criancas" class="form-label">Crianças</label>
+                                        <input type="number" class="form-control" id="criancas" min="0" value="0">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Observações -->
+                            <div class="col-md-6">
+                                <label for="observacoes" class="form-label">Observações</label>
+                                <textarea class="form-control" id="observacoes" rows="3"></textarea>
+                            </div>
+
+                            <!-- Botão Enviar -->
+                            <div class="col-12 text-center mt-4">
+                                <button type="submit" class="btn btn-submit">
+                                    Enviar
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bootstrap JS Bundle (inclui Popper) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // ==========================================
+        // VALIDAÇÃO E ENVIO DO FORMULÁRIO
+        // ==========================================
+        
+        document.getElementById('reservationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Coletar dados do formulário
+            const nome = document.getElementById('nome').value;
+            const email = document.getElementById('email').value;
+            const dataEntrada = document.getElementById('dataEntrada').value;
+            const dataSaida = document.getElementById('dataSaida').value;
+            const adultos = document.getElementById('adultos').value;
+            const criancas = document.getElementById('criancas').value;
+            const observacoes = document.getElementById('observacoes').value;
+            
+            // Validar datas
+            if (new Date(dataEntrada) >= new Date(dataSaida)) {
+                alert('A data de saída deve ser posterior à data de entrada!');
+                return;
+            }
+            
+            // Criar objeto com os dados da reserva
+            const reserva = {
+                nome: nome,
+                email: email,
+                dataEntrada: dataEntrada,
+                dataSaida: dataSaida,
+                adultos: parseInt(adultos),
+                criancas: parseInt(criancas),
+                observacoes: observacoes,
+                dataReserva: new Date().toLocaleString('pt-BR')
+            };
+            
+            // Enviar dados para o JSON Server
+            fetch('http://localhost:3000/reservas', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(reserva)
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log('Reserva salva com sucesso:', data);
+                
+                // Exibir mensagem de sucesso
+                alert('Reserva enviada com sucesso!\n\n' +
+                      'Nome: ' + nome + '\n' +
+                      'E-mail: ' + email + '\n' +
+                      'Check-in: ' + dataEntrada + '\n' +
+                      'Check-out: ' + dataSaida + '\n' +
+                      'Hóspedes: ' + adultos + ' adulto(s) e ' + criancas + ' criança(s)' +
+                      '\n\nEntraremos em contato em breve!');
+                
+                // Limpar formulário
+                document.getElementById('reservationForm').reset();
+            })
+            .catch(error => {
+                console.error('Erro ao salvar reserva:', error);
+                alert('Erro ao enviar reserva. Verifique se o JSON Server está rodando!');
+            });
+        });
+    </script>
+</body>
+</html>
